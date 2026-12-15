@@ -1,8 +1,0 @@
-__pycache__/
-build/
-dist/
-*.spec
-controles.json
-servidor.txt
-version.txt
-roms/
