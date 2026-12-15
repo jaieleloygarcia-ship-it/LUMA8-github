@@ -1,0 +1,108 @@
+# Cartucho: EL ECO
+HEROE = ["..####..", ".######.", ".#.##.#.", ".######.",
+         "..####..", ".######.", "..#..#..", "..#..#.."]
+
+NIVELES = [
+    ["################",
+     "#..............#",
+     "#.1..........2.#",
+     "#..............#",
+     "#..............#",
+     "#......P.......#",
+     "#..............#",
+     "#..............#",
+     "######DD########",
+     "#..............#",
+     "#......S.......#",
+     "################"],
+    ["################",
+     "#1....#.......2#",
+     "#.....#........#",
+     "#.....#........#",
+     "#.....#........#",
+     "#..............#",
+     "#......P.......#",
+     "#..............#",
+     "############DD##",
+     "#..............#",
+     "#S.............#",
+     "################"],
+]
+
+
+def buscar(letra):
+    return [(x * 8, y * 8) for y, fila in enumerate(mapa)
+            for x, t in enumerate(fila) if t == letra]
+
+
+def cargar_nivel(n):
+    global nivel, mapa, px, py, abierta
+    nivel, mapa, abierta = n, NIVELES[n], False
+    px, py = buscar("P")[0]
+    eco.borrar()
+
+
+def iniciar():
+    global ganaste
+    ganaste = False
+    cargar_nivel(0)
+
+
+def libre(x, y):
+    for cx, cy in ((x + 1, y + 1), (x + 6, y + 1), (x + 1, y + 7), (x + 6, y + 7)):
+        t = mapa[cy // 8][cx // 8]
+        if t == "#" or (t == "D" and not abierta):
+            return False
+    return True
+
+
+def toca(a, b):
+    return b is not None and abs(a[0] - b[0]) < 6 and abs(a[1] - b[1]) < 6
+
+
+def actualizar():
+    global px, py, abierta, ganaste
+    if ganaste:
+        return
+    nx = px + boton("der") - boton("izq")
+    if libre(nx, py):
+        px = nx
+    ny = py + boton("aba") - boton("arr")
+    if libre(px, ny):
+        py = ny
+    eco.recordar(px, py)
+
+    fantasma = eco.posicion()
+    pisados = [toca(i, (px, py)) or toca(i, fantasma)
+               for i in buscar("1") + buscar("2")]
+    if all(pisados):
+        abierta = True
+
+    if toca(buscar("S")[0], (px, py)):
+        if nivel + 1 < len(NIVELES):
+            cargar_nivel(nivel + 1)
+        else:
+            ganaste = True
+
+
+def dibujar():
+    limpiar(0)
+    for y, fila in enumerate(mapa):
+        for x, t in enumerate(fila):
+            px8, py8 = x * 8, y * 8
+            if t == "#":
+                rect(px8, py8, 8, 8, 1)
+            elif t == "D" and not abierta:
+                rect(px8, py8 + 2, 8, 4, 4)
+            elif t in "12":
+                rect(px8 + 1, py8 + 1, 6, 6, 5)
+            elif t == "S":
+                rect(px8 + 1, py8 + 1, 6, 6, 6)
+    fantasma = eco.posicion()
+    if fantasma:
+        sprite(HEROE, fantasma[0], fantasma[1], 7)
+    sprite(HEROE, px, py, 3)
+    texto(f"NIVEL {nivel + 1}   C: ECO", 3, 1)
+    if ganaste:
+        rect(20, 36, 88, 22, 0)
+        texto("GANASTE!  (R)", 34, 44, 5)

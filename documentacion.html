@@ -1,0 +1,41 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LUMA-8 · Documentación</title>
+<meta name="claude:search" content="Documentación de LUMA-8, una consola de fantasía, y de LUDEV, su creador de juegos con nodos y código. Explica controles, ROMs, nodos y funciones para cartuchos.">
+<style>
+:root{color-scheme:light;--f:#f0f4e8;--t:#101222;--c:#fff;--a:#5a3bb0}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--f:#101222;--t:#f0f4e8;--c:#222844;--a:#3bceac}}
+:root[data-theme="dark"]{color-scheme:dark;--f:#101222;--t:#f0f4e8;--c:#222844;--a:#3bceac}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:0;background:var(--f);color:var(--t);font:16px/1.6 system-ui,sans-serif}
+main{max-width:44rem;margin:auto;padding:1.5rem}h1,h2{color:var(--a)}
+pre,code{background:var(--c);border-radius:4px}pre{padding:1rem;overflow-x:auto}
+</style></head><body><main>
+<h1>LUMA-8</h1><p>Pantalla de 128×96, 8 colores, 64 sprites por cuadro y el botón ECO.</p>
+<h2>Consola</h2><p>En el menú, elegí con las flechas y Enter. Para agregar una ROM, arrastrá un archivo <code>.luma</code> a la ventana o copialo en la carpeta <code>roms</code>. En <b>CONTROLES</b> pulsás una tecla para cada botón. Esc vuelve al menú y R reinicia el juego.</p>
+<p>Controles iniciales: flechas, Z (A), X (B) y C (ECO). Abrí solo ROMs de confianza: son código Python.</p>
+<h2>LUDEV: nodos</h2><ul>
+<li>Agregá nodos desde la paleta. Con un nodo seleccionado, el nuevo se conecta solo.</li>
+<li>Para conectar a mano, arrastrá el punto amarillo hasta otro nodo. Soltarlo en el vacío quita la conexión.</li>
+<li>Los valores se editan en el panel derecho. Supr borra, Ctrl+Z deshace y F5 prueba el juego.</li>
+<li>Las pestañas Mapa y Sprites sirven para pintar el nivel y los dibujos.</li>
+<li>Cada cadena empieza en un evento. Lo que sigue a “Si boton” solo ocurre si se cumple.</li></ul>
+<p><b>Probar</b> abre el juego, <b>Guardar</b> conserva el proyecto <code>.ludev</code> y <b>Exportar ROM</b> crea el <code>.luma</code>.</p>
+<h2>Código</h2><p>En la pestaña Codigo podés programar en Python, junto con los nodos o sin ellos.</p>
+<pre>puntos = 0
+
+def al_actualizar():
+    global puntos
+    if pulsado("a"):
+        puntos += 1
+
+def al_dibujar():
+    texto(str(puntos), 4, 4, 5)</pre>
+<h2>Funciones</h2><ul>
+<li><code>limpiar(color)</code>, <code>rect(x, y, ancho, alto, color)</code></li>
+<li><code>sprite(dibujo, x, y, color)</code>, <code>texto(mensaje, x, y, color)</code></li>
+<li><code>boton(nombre)</code>, <code>pulsado(nombre)</code>: izq, der, arr, aba, a, b, eco</li>
+<li><code>eco.recordar(x, y)</code>, <code>eco.posicion()</code></li></ul>
+<h2>Actualizaciones</h2><p>Cerrá LUMA8 y LUDEV y abrí <code>ACTUALIZAR.exe</code>. La primera vez pide la dirección https de un <code>version.json</code>. Para publicar una versión, poné los .exe nuevos junto a <code>actualizar.py</code>, ejecutá <code>py actualizar.py publicar 1.1 https://tu-servidor/carpeta</code> y subí los .exe y el <code>version.json</code> a esa carpeta.</p>
+<p>Colores: 0 noche, 1 pizarra, 2 niebla, 3 blanco, 4 rojo, 5 amarillo, 6 turquesa, 7 violeta.</p>
+</main></body></html>
